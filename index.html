@@ -5,241 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>City Food Safety Portal</title>
-
-        <style>
-            * {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-                font-family: Arial, sans-serif;
-            }
-
-            body {
-                background: #f4f7f6;
-                color: #263238;
-                line-height: 1.5;
-            }
-
-            header {
-                background: #126b55;
-                color: white;
-                padding: 22px 8%;
-            }
-
-            .header-content {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                gap: 24px;
-            }
-
-            .site-nav {
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                flex-wrap: wrap;
-            }
-
-            .site-nav a {
-                color: white;
-                text-decoration: none;
-                font-weight: 600;
-                padding: 9px 12px;
-                border-radius: 6px;
-            }
-
-            .site-nav a:hover,
-            .site-nav a:focus-visible {
-                background: #0d5543;
-                outline: 2px solid white;
-                outline-offset: 2px;
-            }
-
-            #businesses,
-            #report {
-                scroll-margin-top: 20px;
-            }
-
-            main {
-                width: min(1100px, 92%);
-                margin: 28px auto;
-            }
-
-            .intro {
-                margin-bottom: 22px;
-            }
-
-            .intro h2,
-            .complaint h2 {
-                color: #126b55;
-            }
-
-            .intro h2 {
-                margin-bottom: 5px;
-            }
-
-            .filters,
-            .card,
-            .complaint {
-                background: white;
-                border-radius: 10px;
-                padding: 20px;
-                margin-bottom: 20px;
-                box-shadow: 0 2px 8px #00000012;
-            }
-
-            .filters {
-                display: flex;
-                gap: 12px;
-                flex-wrap: wrap;
-            }
-
-            input,
-            select,
-            textarea,
-            button {
-                font-size: 15px;
-                padding: 11px;
-                border: 1px solid #ccd6d2;
-                border-radius: 6px;
-            }
-
-            .filters input,
-            .filters select {
-                flex: 1;
-                min-width: 180px;
-            }
-
-            .restaurant-list {
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-                gap: 16px;
-            }
-
-            .card h3 {
-                margin-bottom: 4px;
-            }
-
-            .details {
-                color: #66736f;
-                font-size: 14px;
-                margin-bottom: 12px;
-            }
-
-            .badge {
-                display: inline-block;
-                padding: 5px 10px;
-                border-radius: 20px;
-                color: white;
-                font-size: 13px;
-                margin: 5px 0 12px;
-            }
-
-            .excellent {
-                background: #16864d;
-            }
-
-            .good {
-                background: #3d8cbd;
-            }
-
-            .fair {
-                background: #d38b18;
-            }
-
-            .notice {
-                background: #c4473d;
-            }
-
-            .scorecard {
-                border-top: 1px solid #e5ebe8;
-                padding-top: 10px;
-            }
-
-            .score-row {
-                display: flex;
-                justify-content: space-between;
-                gap: 10px;
-                padding: 4px 0;
-                font-size: 14px;
-            }
-
-            .complaint h2 {
-                margin-bottom: 12px;
-            }
-
-            .form-grid {
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 12px;
-            }
-
-            .form-grid input,
-            .form-grid select,
-            textarea {
-                width: 100%;
-            }
-
-            textarea {
-                margin-top: 12px;
-                min-height: 90px;
-                resize: vertical;
-            }
-
-            .upload {
-                margin: 12px 0;
-                font-size: 14px;
-            }
-
-            button {
-                background: #126b55;
-                color: white;
-                border: none;
-                cursor: pointer;
-                margin: 4px 4px 4px 0;
-            }
-
-            button:hover {
-                background: #0d5543;
-            }
-
-            #message {
-                margin-top: 10px;
-                color: #126b55;
-                font-weight: bold;
-            }
-
-            footer {
-                text-align: center;
-                padding: 18px;
-                color: #66736f;
-                font-size: 13px;
-            }
-
-            @media (max-width: 600px) {
-                header {
-                    padding: 20px 5%;
-                }
-
-                .header-content {
-                    align-items: flex-start;
-                    flex-direction: column;
-                    gap: 12px;
-                }
-
-                .site-nav {
-                    width: 100%;
-                }
-
-                .site-nav a {
-                    padding: 8px 10px;
-                }
-
-                .form-grid {
-                    grid-template-columns: 1fr;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="style.css">
     </head>
 
     <body>
@@ -249,7 +15,6 @@
                     <h1>City Food Safety Portal</h1>
                     <p>Check local food hygiene ratings and report a food safety concern.</p>
                 </div>
-
                 <nav class="site-nav" aria-label="Main navigation">
                     <a href="#top">Home</a>
                     <a href="#businesses">Find a business</a>
@@ -264,17 +29,15 @@
                 <p>Search sample inspection ratings by restaurant name, locality, or cuisine.</p>
             </section>
 
-            <section class="filters" aria-label="Filter food businesses">
-                <input id="searchInput" type="text" placeholder="Search restaurant" aria-label="Search restaurant">
-
-                <select id="localityFilter" aria-label="Filter by locality">
+            <section class="filters">
+                <input id="searchInput" type="text" placeholder="Search restaurant">
+                <select id="localityFilter">
                     <option value="">All localities</option>
                     <option value="Central Market">Central Market</option>
                     <option value="Riverside">Riverside</option>
                     <option value="Old Town">Old Town</option>
                 </select>
-
-                <select id="cuisineFilter" aria-label="Filter by cuisine">
+                <select id="cuisineFilter">
                     <option value="">All cuisines</option>
                     <option value="Indian">Indian</option>
                     <option value="Chinese">Chinese</option>
@@ -282,34 +45,30 @@
                 </select>
             </section>
 
-            <section class="restaurant-list" id="restaurantList" aria-label="Restaurant ratings"></section>
+            <section class="restaurant-list" id="restaurantList"></section>
 
             <section class="complaint" id="report">
                 <h2>Report a food safety concern</h2>
-                <p style="margin-bottom: 14px;">
-                    Use this sample form to report foreign objects, spoiled food, or an unhygienic kitchen.
-                </p>
+                <p style="margin-bottom: 14px;">Use this sample form to report foreign objects, spoiled food, or an
+                    unhygienic kitchen.</p>
 
                 <form id="complaintForm">
                     <div class="form-grid">
-                        <input type="text" placeholder="Your name" aria-label="Your name" required>
-
-                        <select id="restaurantName" aria-label="Choose restaurant or stall" required>
+                        <input type="text" placeholder="Your name" required>
+                        <select id="restaurantName" required>
                             <option value="">Choose restaurant or stall</option>
-                            <option>Lovely Sweets</option>
+                            <option>Lovely sweets</option>
                             <option>Nand Juise</option>
                             <option>Old Town Chaat Corner</option>
                             <option>Spice Route Cafe</option>
                         </select>
-
-                        <select aria-label="Choose complaint type" required>
+                        <select required>
                             <option value="">Choose complaint type</option>
                             <option>Foreign object in food</option>
                             <option>Spoiled food</option>
                             <option>Unhygienic kitchen</option>
                         </select>
-
-                        <select id="complaintLocality" aria-label="Choose locality" required>
+                        <select id="complaintLocality" required>
                             <option value="">Choose locality</option>
                             <option>Central Market</option>
                             <option>Riverside</option>
@@ -317,129 +76,25 @@
                         </select>
                     </div>
 
-                    <textarea placeholder="Describe what happened" aria-label="Describe what happened"
-                        required></textarea>
+                    <textarea placeholder="Describe what happened" required></textarea>
 
                     <div class="upload">
-                        <label for="photo">Photo (optional):</label>
+                        <label for="photo">Photo (optional): </label>
                         <input id="photo" type="file" accept="image/*">
                     </div>
 
                     <button type="submit">Submit complaint</button>
                     <button type="reset">Reset form</button>
-                    <p id="message" aria-live="polite"></p>
+                    <p id="message"></p>
                 </form>
             </section>
         </main>
 
         <footer>
-            Ratings and complaint submissions are sample data only.
+            Ratings and complaint submissions are sample data only. 😇😇😇
         </footer>
 
-        <script>
-            const restaurants = [
-                {
-                    name: "Lovely Sweets",
-                    locality: "Central Market",
-                    cuisine: "Indian",
-                    rating: "⭐⭐⭐⭐⭐ 5-Star Excellent Hygiene",
-                    badge: "excellent",
-                    scores: {
-                        "Kitchen Cleanliness": "Excellent",
-                        "Safe Water Usage": "Pass",
-                        "Raw Ingredient Storage": "Pass",
-                        "Pest-Free Certification": "Certified"
-                    }
-                },
-                {
-                    name: "Nand Juise",
-                    locality: "Riverside",
-                    cuisine: "Chinese",
-                    rating: "⭐⭐⭐⭐ 4-Star Good",
-                    badge: "good",
-                    scores: {
-                        "Kitchen Cleanliness": "Good",
-                        "Safe Water Usage": "Pass",
-                        "Raw Ingredient Storage": "Pass",
-                        "Pest-Free Certification": "Certified"
-                    }
-                },
-                {
-                    name: "Old Town Chaat Corner",
-                    locality: "Old Town",
-                    cuisine: "Street Food",
-                    rating: "⭐⭐⭐ 3-Star Fair",
-                    badge: "fair",
-                    scores: {
-                        "Kitchen Cleanliness": "Fair",
-                        "Safe Water Usage": "Pass",
-                        "Raw Ingredient Storage": "Needs improvement",
-                        "Pest-Free Certification": "Certified"
-                    }
-                },
-                {
-                    name: "Spice Route Cafe",
-                    locality: "Central Market",
-                    cuisine: "Indian",
-                    rating: "⭐ Under Notice for Violations",
-                    badge: "notice",
-                    scores: {
-                        "Kitchen Cleanliness": "Needs improvement",
-                        "Safe Water Usage": "Pass",
-                        "Raw Ingredient Storage": "Needs improvement",
-                        "Pest-Free Certification": "Pending"
-                    }
-                }
-            ];
-
-            const list = document.getElementById("restaurantList");
-
-            function showRestaurants() {
-                const search = document.getElementById("searchInput").value.toLowerCase();
-                const locality = document.getElementById("localityFilter").value;
-                const cuisine = document.getElementById("cuisineFilter").value;
-
-                const filtered = restaurants.filter(place =>
-                    place.name.toLowerCase().includes(search) &&
-                    (!locality || place.locality === locality) &&
-                    (!cuisine || place.cuisine === cuisine)
-                );
-
-                if (filtered.length === 0) {
-                    list.innerHTML = "<p>No matching food businesses found.</p>";
-                    return;
-                }
-
-                list.innerHTML = filtered.map(place => `
-                <article class="card">
-                    <h3>${place.name}</h3>
-                    <p class="details">${place.locality} · ${place.cuisine}</p>
-                    <span class="badge ${place.badge}">${place.rating}</span>
-                    <div class="scorecard">
-                        ${Object.entries(place.scores).map(([label, score]) => `
-                            <div class="score-row">
-                                <span>${label}</span>
-                                <strong>${score}</strong>
-                            </div>
-                        `).join("")}
-                    </div>
-                </article>
-            `).join("");
-            }
-
-            document.getElementById("searchInput").addEventListener("input", showRestaurants);
-            document.getElementById("localityFilter").addEventListener("change", showRestaurants);
-            document.getElementById("cuisineFilter").addEventListener("change", showRestaurants);
-
-            document.getElementById("complaintForm").addEventListener("submit", function (event) {
-                event.preventDefault();
-                document.getElementById("message").textContent =
-                    "Complaint recorded for this demo. No information was sent to a server.";
-                this.reset();
-            });
-
-            showRestaurants();
-        </script>
+        <script src="script.js"></script>
     </body>
 
 </html>
