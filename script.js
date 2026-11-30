@@ -13,7 +13,7 @@ const restaurants = [
         }
     },
     {
-        name: "WOW! Momo's",
+        name: "Nand Juise",
         locality: "Riverside",
         cuisine: "Chinese",
         rating: "⭐⭐⭐⭐4-Star Good",
