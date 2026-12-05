@@ -95,7 +95,7 @@ document.getElementById("complaintForm").addEventListener("submit", function (ev
     event.preventDefault();
     alert("Your request has been submitted.");
     document.getElementById("message").textContent =
-        "Complaint recorded for this demo. No information was sent to a server.";
+        "Complaint recorded for this Shop. No information was sent to a server.";
     this.reset();
 });
 
